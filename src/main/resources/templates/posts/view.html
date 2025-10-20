@@ -1,0 +1,85 @@
+<!-- Fichier: src/main/resources/templates/posts/view.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${post.title} + ' - Blog App'">Détail de l'article</title>
+</head>
+<body>
+<section>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/posts}">Articles</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${post.title}">Titre de l'article</li>
+        </ol>
+    </nav>
+
+    <article>
+        <h1 th:text="${post.title}">Titre de l'article</h1>
+        <p class="text-muted">
+            <small>Publié le <span th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy à HH:mm')}">01/01/2025 à 12:00</span></small>
+            <span th:if="${post.updatedAt != post.createdAt}">
+                    • Modifié le <span th:text="${#temporals.format(post.updatedAt, 'dd/MM/yyyy à HH:mm')}">01/01/2025 à 12:00</span>
+                </span>
+        </p>
+
+        <div class="mb-4">
+            <div class="btn-group">
+                <a th:href="@{/posts/{id}/edit(id=${post.id})}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                <a th:href="@{/posts/{id}/delete(id=${post.id})}"
+                   class="btn btn-sm btn-outline-danger"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">Supprimer</a>
+            </div>
+        </div>
+
+        <div class="my-4" style="white-space: pre-line;" th:text="${post.content}">
+            Contenu de l'article...
+        </div>
+
+        <!-- Section commentaires -->
+        <div class="mt-5">
+            <h3>Commentaires <span class="badge bg-secondary" th:text="${post.comments.size()}">0</span></h3>
+
+            <!-- Formulaire d'ajout de commentaire -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Ajouter un commentaire</h5>
+                    <form th:action="@{/comments/posts/{id}(id=${post.id})}" method="post" th:object="${comment}">
+                        <div class="mb-3">
+                            <label for="author" class="form-label">Nom</label>
+                            <input type="text" class="form-control" id="author" th:field="*{author}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="content" class="form-label">Commentaire</label>
+                            <textarea class="form-control" id="content" rows="3" th:field="*{content}" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Publier</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Liste des commentaires -->
+            <div class="alert alert-info" th:if="${post.comments.isEmpty()}">
+                Aucun commentaire pour le moment. Soyez le premier à réagir !
+            </div>
+
+            <div class="card mb-3" th:each="comment : ${post.comments}" th:if="${!post.comments.isEmpty()}">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title" th:text="${comment.author}">Auteur</h5>
+                        <small class="text-muted" th:text="${#temporals.format(comment.createdAt, 'dd/MM/yyyy à HH:mm')}">01/01/2025 à 12:00</small>
+                    </div>
+                    <p class="card-text" style="white-space: pre-line;" th:text="${comment.content}">Contenu du commentaire...</p>
+                    <div class="btn-group btn-group-sm">
+                        <a th:href="@{/comments/{id}/edit(id=${comment.id})}" class="btn btn-outline-secondary">Modifier</a>
+                        <a th:href="@{/comments/{id}/delete(id=${comment.id})}"
+                           class="btn btn-outline-danger"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce commentaire ?')">Supprimer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+</section>
+</body>
+</html>

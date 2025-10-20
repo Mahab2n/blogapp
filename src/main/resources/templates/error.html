@@ -1,0 +1,28 @@
+<!-- Fichier: src/main/resources/templates/error.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Erreur - Blog App</title>
+</head>
+<body>
+<section>
+    <div class="text-center py-5">
+        <h1 class="display-1">Oops!</h1>
+        <h2 class="mb-4">Une erreur s'est produite</h2>
+        <p class="lead">
+            Nous sommes désolés pour ce désagrément.
+            <span th:if="${status}">Code d'erreur: <strong th:text="${status}">404</strong></span>
+        </p>
+        <p class="text-muted" th:if="${error}">
+            <span th:text="${error}">Erreur</span>
+            <span th:if="${message}">: <span th:text="${message}">Message d'erreur</span></span>
+        </p>
+        <div class="mt-4">
+            <a th:href="@{/}" class="btn btn-primary">Retour à l'accueil</a>
+            <a th:href="@{/posts}" class="btn btn-outline-secondary ms-2">Voir les articles</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

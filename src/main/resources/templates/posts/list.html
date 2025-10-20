@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Liste des Articles - Blog App</title>
+</head>
+<body>
+<section>
+    <div class="row mb-4">
+        <div class="col">
+            <h1>Liste des Articles</h1>
+        </div>
+        <div class="col text-end">
+            <a th:href="@{/posts/new}" class="btn btn-primary">Nouvel Article</a>
+        </div>
+    </div>
+
+    <div class="alert alert-info" th:if="${search != null}">
+        Résultats de recherche pour: <strong th:text="${search}"></strong>
+        <a th:href="@{/posts}" class="btn btn-sm btn-outline-secondary ms-2">Effacer</a>
+    </div>
+
+    <div class="alert alert-warning" th:if="${posts.isEmpty()}">
+        Aucun article trouvé.
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" th:each="post : ${posts}">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${post.title}">Titre de l'article</h5>
+                    <p class="card-text text-muted">
+                        <small th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2025</small>
+                    </p>
+                    <p class="card-text" th:text="${#strings.abbreviate(post.content, 150)}">
+                        Contenu de l'article...
+                    </p>
+                    <div class="d-flex justify-content-between">
+                        <span class="badge bg-secondary" th:text="${post.comments.size()} + ' commentaires'">0 commentaires</span>
+                        <a th:href="@{/posts/{id}(id=${post.id})}" class="btn btn-sm btn-outline-primary">Lire plus</a>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group btn-group-sm w-100">
+                        <a th:href="@{/posts/{id}/edit(id=${post.id})}" class="btn btn-outline-secondary">Modifier</a>
+                        <a th:href="@{/posts/{id}/delete(id=${post.id})}"
+                           class="btn btn-outline-danger"
+                           onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">Supprimer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

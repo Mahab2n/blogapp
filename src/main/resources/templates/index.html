@@ -1,0 +1,20 @@
+<!-- Fichier: src/main/resources/templates/index.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>Accueil - Blog App</title>
+</head>
+<body>
+<section>
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Bienvenue sur notre Blog</h1>
+            <p class="col-md-8 fs-4">Découvrez nos derniers articles et partagez vos idées en commentant.</p>
+            <a th:href="@{/posts}" class="btn btn-primary btn-lg">Voir les articles</a>
+            <a th:href="@{/posts/new}" class="btn btn-outline-primary btn-lg ms-2">Créer un article</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>
